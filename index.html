@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hellooo Stranger!</title>
+<meta name="claude:search" content="A small personal surprise page: slide to open a lock screen, then a handwritten letter, a swipeable photo row, a short reel and a button that throws flowers. Night photos, pink gingham and liquid glass panels, with a song playing.">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0c0a0e">
+<style>
+@font-face{font-family:Pen;src:url(assets/pen.woff2) format("woff2");font-display:block}
+@font-face{font-family:Figtree;src:url(assets/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{color-scheme:dark;--night:#0c0a0e;--milk:#fff6f1;--ink:#3a1420;--pink:#e9658a;--copper:#e39a6b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--night);color:var(--milk);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body.locked{overflow:hidden}
+h1,h2,.pen{font-family:Pen,"Segoe Print",cursive;font-weight:400;line-height:.95;margin:0;text-wrap:balance}
+h2{font-size:clamp(46px,8vw,84px)}
+p{margin:0}
+img,video{display:block;max-width:100%}
+button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}
+:focus-visible{outline:3px solid var(--pink);outline-offset:4px}
+
+.glass{
+  background:linear-gradient(140deg,rgba(255,255,255,.2),rgba(255,255,255,.05) 45%,rgba(255,255,255,.12));
+  -webkit-backdrop-filter:blur(14px) saturate(1.7);backdrop-filter:blur(14px) saturate(1.7);
+  box-shadow:inset 1.5px 1.5px 1px -.5px rgba(255,255,255,.75),inset -1.5px -1.5px 1px -.5px rgba(255,255,255,.45),inset 0 0 18px rgba(255,255,255,.12),0 18px 50px rgba(0,0,0,.28);
+}
+
+.wall{isolation:isolate}
+.wall::after{content:"";position:absolute;inset:0;z-index:-1;background:url(assets/back.jpg) 42% 100%/cover}
+@media(min-aspect-ratio:4/5){.wall::before{content:"";position:absolute;inset:-60px;z-index:-2;background:url(assets/back.jpg) 50% 60%/cover;filter:blur(40px) brightness(.6)}
+.wall::after{background-size:auto 100%;background-position:50%;left:calc(50% - 37.5vh);right:calc(50% - 37.5vh);-webkit-mask:linear-gradient(90deg,transparent,#000 18% 82%,transparent);mask:linear-gradient(90deg,transparent,#000 18% 82%,transparent)}}
+/* lock screen */
+#lock{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;padding:9vh 20px 6vh;background:#0c0a0e;overflow:hidden;text-align:center}
+#lock .date{font-weight:600;font-size:19px}
+#lock .time{font-size:clamp(92px,25vw,150px);font-weight:600;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.note{margin-top:3vh;width:min(390px,100%);border-radius:26px;padding:14px 18px;text-align:left;display:flex;gap:14px;align-items:center}
+.note i{flex:none;width:44px;height:44px;border-radius:12px;background:conic-gradient(from 45deg,#e9658a 25%,#ffd3de 0 50%,#e9658a 0 75%,#ffd3de 0) 0 0/22px 22px}
+.note b{display:block;font-size:15px;line-height:1.3}.note span{font-size:15px;line-height:1.35;display:block}
+.slide{position:relative;margin-top:auto;width:min(340px,100%);height:76px;border-radius:38px;touch-action:none}
+.slide span{position:absolute;inset:0 0 0 60px;display:grid;place-items:center;font-size:20px;font-weight:500;pointer-events:none;background:linear-gradient(100deg,rgba(255,255,255,.6) 40%,#fff 50%,rgba(255,255,255,.6) 60%) 100% 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 2.6s linear infinite}
+@keyframes sheen{to{background-position:-60% 0}}
+.knob{position:absolute;left:6px;top:6px;width:64px;height:64px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;touch-action:none;cursor:grab;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;isolation:isolate}
+.hero .bg{position:absolute;inset:0;z-index:-1;background:#1a1216}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+#far{filter:blur(34px) brightness(.55) saturate(1.2);transform:scale(1.15);display:none}
+.hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(20,6,16,.82) 92%)}
+.hero .txt{position:absolute;inset:auto 20px 7vh;text-align:center}
+@media(min-aspect-ratio:3/4){#far{display:block}#near{inset:0 auto 0 50%!important;width:auto!important;aspect-ratio:478/850;transform:translateX(-50%);-webkit-mask:linear-gradient(90deg,transparent,#000 14% 86%,transparent);mask:linear-gradient(90deg,transparent,#000 14% 86%,transparent)}}
+.hero h1{text-shadow:0 4px 30px rgba(20,6,16,.7);font-size:clamp(76px,15vw,170px)}
+.hero h1 span{display:inline-block}
+.hero p{font-size:clamp(17px,2.2vw,21px);margin-top:14px;text-shadow:0 1px 12px #000}
+.lens{position:absolute;right:max(24px,calc(50% - 420px));top:12%;width:124px;height:124px;border-radius:50%;touch-action:none;cursor:grab;display:grid;place-items:end center;padding-bottom:20px;font-size:14px;font-weight:600;text-shadow:0 1px 6px #000;user-select:none}
+
+/* letter */
+.letter{padding:clamp(70px,12vw,140px) 16px;display:grid;place-items:center;
+  background-color:#f7b9c9;
+  background-image:linear-gradient(rgba(219,62,106,.55) 50%,transparent 0),linear-gradient(90deg,rgba(219,62,106,.55) 50%,transparent 0);background-size:84px 84px}
+.sheet{width:min(760px,100%);border-radius:44px;padding:clamp(34px,7vw,72px) clamp(26px,7vw,76px);color:var(--ink);
+  background:linear-gradient(150deg,rgba(255,250,248,.86),rgba(255,246,243,.74) 50%,rgba(255,250,248,.84))}
+.sheet p{font-family:Pen,"Segoe Print",cursive;font-size:clamp(27px,4.4vw,36px);line-height:1.16;margin-bottom:.75em}
+.sheet p:first-child{font-size:clamp(35px,9.8vw,72px);line-height:1}
+.sheet p:last-child{margin:0;font-size:clamp(34px,5.6vw,48px)}
+.w{display:inline-block}
+
+.ps{width:min(600px,94%);margin:clamp(36px,6vw,64px) 0 0;background:#54283a;color:var(--milk);border-radius:8px;padding:clamp(30px,5vw,50px);transform:rotate(-2deg);box-shadow:0 26px 60px rgba(84,16,40,.45)}
+.ps h2{font-size:56px;margin-bottom:16px}.ps p+p{margin-top:1em}
+
+/* photos */
+.photos{padding:clamp(70px,11vw,130px) 0 clamp(60px,9vw,110px);background:var(--night)}
+.head{max-width:1240px;margin:0 auto 28px;padding:0 20px;display:flex;justify-content:space-between;align-items:end;gap:20px}
+.nav{display:flex;gap:10px;flex:none}
+.round{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;flex:none}
+.row{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px max(20px,calc((100vw - 1240px)/2 + 20px)) 26px;scrollbar-width:none;margin:0;list-style:none}
+.row::-webkit-scrollbar{display:none}
+.row li{position:relative;flex:none;height:min(66svh,620px);aspect-ratio:var(--r);max-width:86vw;scroll-snap-align:center;border-radius:34px;overflow:hidden;background:#1c171f}
+.row img{width:100%;height:100%;object-fit:cover}
+.row .split{display:grid;grid-template-rows:1fr 1fr;gap:4px;height:100%}
+.cap{position:absolute;left:14px;bottom:14px;border-radius:24px;padding:9px 20px 7px;font:30px/1 Pen,"Segoe Print",cursive;text-shadow:0 1px 8px rgba(0,0,0,.55)}
+
+/* notes */
+.notes{background:#54283a;padding:clamp(70px,10vw,120px) 20px}
+.notes>div{max-width:1000px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,64px);align-items:center}
+.notes h2{grid-column:1/-1;max-width:14ch}
+.notes img{width:100%;border-radius:4px;box-shadow:0 24px 50px rgba(0,0,0,.4)}
+
+/* reel */
+.reel{position:relative;overflow:hidden;isolation:isolate;padding:clamp(70px,10vw,120px) 20px}
+.reel::before{content:"";position:absolute;inset:-60px;z-index:-1;background:url(assets/golden.jpg) 50% 40%/cover;filter:blur(34px) brightness(.5)}
+.reel>div{max-width:980px;margin:auto;display:grid;grid-template-columns:1fr auto;gap:clamp(30px,6vw,90px);align-items:center}
+.reel p{margin-top:18px;max-width:34ch}
+.phone{position:relative;width:min(340px,82vw);padding:11px;border-radius:52px}
+.phone video{width:100%;aspect-ratio:9/16;border-radius:42px;background:#000;object-fit:cover}
+#play{position:absolute;inset:0;margin:auto;width:92px;height:92px;border-radius:50%;display:grid;place-items:center}
+
+/* end */
+.end{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:11vh 20px 13vh;text-align:center;background:var(--night);overflow:hidden}
+.end h2{font-size:clamp(56px,min(11vw,14vh),124px);text-shadow:0 3px 24px #000}
+#smile{border-radius:40px;padding:20px 34px;font-size:20px;font-weight:600;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.fl{position:fixed;z-index:40;pointer-events:none;left:0;top:0;font-size:34px;line-height:1}
+
+#music{position:fixed;right:16px;bottom:16px;z-index:30;width:60px;height:60px;border-radius:50%;display:flex;gap:4px;align-items:center;justify-content:center}
+#music i{width:4px;height:22px;border-radius:2px;background:#fff;transform:scaleY(.22);box-shadow:0 0 4px rgba(0,0,0,.4)}
+#music.on i{animation:eq .88s ease-in-out infinite alternate}
+#music.on i:nth-child(2){animation-delay:-.5s}#music.on i:nth-child(3){animation-delay:-.2s}
+@keyframes eq{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+
+@media(max-width:700px){
+  .reel>div,.notes>div{grid-template-columns:1fr}.reel>div{justify-items:center;text-align:center}
+  .row li{height:auto;width:min(80vw,calc(62svh*var(--r)));aspect-ratio:var(--r)}
+  .sheet{border-radius:34px}
+  .notes img:nth-of-type(2){width:88%;justify-self:end}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}html{scroll-behavior:auto}.slide span{color:#fff;background:none}}
+</style>
+</head>
+<body class="locked">
+
+<div id="lock" class="wall" role="dialog" aria-label="Slide to open">
+  <div class="date" id="date"></div>
+  <div class="time" id="time"></div>
+  <div class="note glass"><i></i><div><b>A stranger from Snapchat</b><span>I made something for you. Sound on!</span></div></div>
+  <div class="slide glass" id="slide"><span>slide to open</span>
+    <button class="knob" id="knob" aria-label="Open"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </div>
+</div>
+
+<main id="main" inert>
+<section class="hero">
+  <div class="bg"><video id="far" src="assets/saree.mp4" muted playsinline preload="auto" aria-hidden="true"></video><video id="near" src="assets/saree.mp4" poster="assets/saree.jpg" muted playsinline preload="auto" aria-label="Aakansha in a purple saree, walking in a garden amphitheatre"></video></div>
+  <div class="txt"><h1 id="hi" aria-label="Hellooo Stranger!"></h1><p>A tiny website. No big reason, no special occasion.</p></div>
+  <div class="lens glass" id="lens" aria-hidden="true">drag me</div>
+</section>
+
+<section class="letter">
+  <div class="sheet glass" id="sheet">
+    <p>Hellooo Stranger! 😂</p>
+    <p>Okay, first of all, I have absolutely no idea what I'm doing here. I literally told you I'd make something for you, without having a single idea in my mind. I'm just going with the flow. 😂</p>
+    <p>Honestly, I wasn't planning anything. We randomly connected on Snapchat, and you took the time to check out my application and share your feedback. It might seem like a small thing, but it genuinely made my day.</p>
+    <p>So I thought I'd make something in return. No big reason, no special occasion, just a random little gesture.</p>
+    <p>And please, don't judge me if this turns out to be super cringe. I'm already embarrassed making this. 😭😂</p>
+    <p>Anyway, I hope it makes you smile. That's literally the only intention.</p>
+    <p>Take care, stranger! 🌸</p>
+  </div>
+  <div class="ps"><h2>P.S.</h2>
+    <p>Most strangers just scroll past. You stopped, opened a random person's app and actually told me what you thought. You didn't have to, and that's exactly why it stayed with me.</p>
+    <p>So whatever you're working on right now, I hope someone shows up for it the way you showed up for mine.</p>
+    <p>And if nobody has told you today: you're doing better than you think. 🌸</p></div>
+</section>
+
+<section class="photos">
+  <div class="head"><h2>Your photos did all the work</h2>
+    <div class="nav"><button class="round glass" id="prev" aria-label="Previous photo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button class="round glass" id="next" aria-label="Next photo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  </div>
+  <ul class="row" id="row" tabindex="0" aria-label="Photos">
+    <li style="--r:.75"><img src="assets/golden.jpg" alt="Selfie in warm golden sunlight"><div class="cap glass">golden hour approved</div></li>
+    <li style="--r:1"><img src="assets/mirror.jpg" alt="Mirror selfie with glasses"><div class="cap glass">glasses = +10 IQ</div></li>
+    <li style="--r:1"><img src="assets/cat.jpg" alt="Selfie with painted whiskers"><div class="cap glass">cat mode: on</div></li>
+    <li style="--r:.84"><div class="split"><img src="assets/pout1.jpg" alt="Pouting selfie"><img src="assets/pout2.jpg" alt="Second pouting selfie"></div><div class="cap glass">pout, take 1 and 2</div></li>
+    <li style="--r:.75"><img src="assets/cap.jpg" alt="Standing with a cap above the city lights"><div class="cap glass">album cover energy</div></li>
+    <li style="--r:.89"><div class="split"><img src="assets/dog1.jpg" alt="Dog filter selfie in a car"><img src="assets/dog2.jpg" alt="Second dog filter selfie"></div><div class="cap glass">are we there yet?</div></li>
+    <li style="--r:.75"><img src="assets/back.jpg" alt="Looking out at the city at night"><div class="cap glass">city lights, best seat</div></li>
+  </ul>
+</section>
+
+<section class="notes"><div>
+  <h2>Two notes I found for you</h2>
+  <img src="assets/note1.jpg" alt="Handwritten note that begins: Dear Stranger, life is too short to wake up in the morning with regrets">
+  <img src="assets/note2.jpg" alt="Handwritten note about believing in your dreams and learning something new every day">
+</div></section>
+
+<section class="reel"><div>
+  <div><h2>And yes, there's a reel too</h2><p>20 seconds, cut on the beat. Please judge gently.</p></div>
+  <div class="phone glass"><video id="vid" src="assets/reel.mp4" poster="assets/poster.jpg" playsinline preload="metadata"></video>
+    <button id="play" class="glass" aria-label="Play the reel"><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.9l12-7.5a1 1 0 0 0 0-1.8l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></button></div>
+</div></section>
+
+<section class="end wall">
+  <h2>Take care, Aakansha.<br>Keep smiling!</h2>
+  <button id="smile" class="glass">Tap if you smiled 🌸</button>
+</section>
+</main>
+
+<button id="music" class="glass" aria-label="Pause music" aria-pressed="true" hidden><i></i><i></i><i></i></button>
+
+<script src="assets/motion.js"></script>
+<script src="assets/glass.js"></script>
+<script src="assets/song.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i), { animate, inView, scroll, stagger } = Motion;
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+let opened = false, on = false;
+const spring = { type: 'spring', stiffness: 260, damping: 20 };
+
+// clock
+const tick = () => { const d = new Date();
+  $('time').textContent = d.toLocaleTimeString('en-GB', { hour: 'numeric', minute: '2-digit' });
+  $('date').textContent = d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }); };
+tick(); const clock = setInterval(tick, 5000);
+
+// glass
+document.querySelectorAll('.glass').forEach(e => {
+  if (e.id === 'sheet') liquid(e, { bezel: 40, scale: 90, blur: 1, sat: 1.15 });
+  else if (e.id === 'lens') liquid(e, { bezel: 34, scale: 90, blur: 0, sat: 1.3 });
+  else if (e.classList.contains('phone')) liquid(e, { bezel: 20, scale: 60, blur: 3 });
+  else liquid(e, { bezel: 22, scale: 56, blur: 2.5 });
+});
+
+// background clip: starts with the song and cuts back on the same beat
+const near = $('near'), far = $('far');
+function roll() { for (const c of [near, far]) { c.currentTime = 0; c.play().catch(() => {}); } }
+setInterval(() => { if (near.currentTime >= 10.19) for (const c of [near, far]) c.currentTime = 4.85; if (near.ended) roll(); }, 40);
+inView('.hero', () => { if (opened && on) { near.play().catch(() => {}); far.play().catch(() => {}); } return () => { near.pause(); far.pause(); }; });
+
+// music: plays the intro once, then loops between two matching beats
+let ctx, gain;
+function startSong() {
+  try {
+    ctx = new (window.AudioContext || window.webkitAudioContext)(); ctx.resume();
+    gain = ctx.createGain(); gain.gain.value = .7; gain.connect(ctx.destination);
+    ctx.decodeAudioData(Uint8Array.from(atob(SONG), c => c.charCodeAt(0)).buffer, b => {
+      const s = ctx.createBufferSource(); s.buffer = b; s.loop = true; s.loopStart = 4.85; s.loopEnd = 10.19; s.connect(gain); s.start(); roll();
+    });
+    setOn(true);
+  } catch { $('music').hidden = true; }
+}
+function setOn(v) { on = v; if (!v) { near.pause(); far.pause(); } else if (scrollY < innerHeight) { near.play().catch(() => {}); far.play().catch(() => {}); } ctx && (v ? ctx.resume() : ctx.suspend()); $('music').classList.toggle('on', v);
+  $('music').setAttribute('aria-pressed', v); $('music').setAttribute('aria-label', v ? 'Pause music' : 'Play music'); }
+$('music').onclick = () => { if (!on) $('vid').pause(); setOn(!on); };
+
+// hero title
+$('hi').innerHTML = 'Hellooo Stranger!'.split(' ').map(w => `<span style="white-space:nowrap">${[...w].map(c => `<span class="ch">${c}</span>`).join('')}</span>`).join(' ');
+
+// letter: wrap words, keep the text as written
+document.querySelectorAll('#sheet p').forEach(p => {
+  p.innerHTML = p.textContent.split(' ').map(w => `<span class="w">${w}</span>`).join(' ');
+});
+
+// slide to open
+function open() {
+  if (opened) return; opened = true;
+  $('music').hidden = false; startSong();
+  document.body.classList.remove('locked'); $('main').inert = false;
+  const done = () => { clearInterval(clock); $('lock').remove(); };
+  if (calm) return done();
+  animate($('lock'), { y: '-105%' }, { duration: .8, ease: [.7, 0, .2, 1] }).then(done);
+  animate('.hero .bg', { scale: [1.18, 1] }, { duration: 1.8, ease: [.2, .8, .2, 1] });
+  animate('.ch', { y: [90, 0], opacity: [0, 1], rotate: [14, 0] }, { delay: stagger(.045, { startDelay: .45 }), ...spring });
+  animate('.hero p', { opacity: [0, 1], y: [20, 0] }, { delay: 1.3, duration: .7 });
+  animate($('lens'), { scale: [0, 1] }, { delay: 1.5, ...spring });
+}
+function drag(el, { move, end }) {
+  let s = null;
+  el.addEventListener('pointerdown', e => { s = [e.clientX, e.clientY]; el.setPointerCapture(e.pointerId); });
+  el.addEventListener('pointermove', e => s && move(e.clientX - s[0], e.clientY - s[1]));
+  const up = e => { if (s) { const d = [e.clientX - s[0], e.clientY - s[1]]; s = null; end(...d); } };
+  el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+}
+const max = () => $('slide').offsetWidth - 76; let kx = 0;
+drag($('knob'), {
+  move: x => { kx = Math.max(0, Math.min(max(), x)); $('knob').style.transform = `translateX(${kx}px)`; $('slide').querySelector('span').style.opacity = 1 - kx / max() * 1.6; },
+  end: x => { if (kx > max() * .6 || Math.abs(x) < 5) { animate($('knob'), { x: max() }, { duration: .18 }); open(); }
+    else { animate($('knob'), { x: [kx, 0] }, spring); $('slide').querySelector('span').style.opacity = 1; kx = 0; } }
+});
+$('knob').addEventListener('click', e => e.detail === 0 && open());
+
+// lens
+let lx = 0, ly = 0;
+drag($('lens'), { move: (x, y) => $('lens').style.transform = `translate(${lx + x}px,${ly + y}px) scale(1.08)`,
+  end: (x, y) => { lx += x; ly += y; animate($('lens'), { x: lx, y: ly, scale: [1.08, 1] }, spring); } });
+
+if (!calm) {
+  animate('.note', { y: [-60, 0], scale: [.8, 1] }, { delay: .5, ...spring });
+  scroll(animate('.hero .txt', { y: [0, 140] }, { ease: 'linear' }), { target: document.querySelector('.hero'), offset: ['start start', 'end start'] });
+  scroll(animate('.letter', { backgroundPositionY: ['0px', '168px'] }, { ease: 'linear' }), { target: document.querySelector('.letter'), offset: ['start end', 'end start'] });
+  document.querySelectorAll('#sheet p').forEach(p => {
+    const ws = p.querySelectorAll('.w'); ws.forEach(w => w.style.opacity = 0);
+    inView(p, () => { animate(ws, { opacity: [0, 1], y: [14, 0] }, { delay: stagger(.028), duration: .4 }); }, { amount: .25 });
+  });
+  const pop = (sel, from) => document.querySelectorAll(sel).forEach((e, i) => { e.style.opacity = 0;
+    inView(e, () => { animate(e, { opacity: [0, 1], ...from(i) }, { delay: i % 4 * .08, type: 'spring', stiffness: 130, damping: 16 }); }, { amount: .15 }); });
+  pop('.row li', i => ({ y: [90, 0], rotate: [i % 2 ? 6 : -6, 0] }));
+  pop('.notes img', i => ({ y: [120, 0], rotate: [i ? 18 : -18, i ? 3 : -4] }));
+  pop('.ps', () => ({ y: [120, 0], rotate: [9, -2] }));
+  pop('.phone', () => ({ y: [140, 0], rotate: [10, 2] }));
+  pop('h2', () => ({ y: [40, 0] }));
+  document.querySelectorAll('.round,#smile,#play,#music').forEach(b => Motion.press(b, () => { animate(b, { scale: .88 }, spring); return () => animate(b, { scale: 1 }, { type: 'spring', stiffness: 400, damping: 10 }); }));
+}
+
+// photo row
+const row = $('row'), cards = [...row.children];
+const go = d => { const mid = row.scrollLeft + row.clientWidth / 2, at = cards.reduce((b, c, i) => Math.abs(c.offsetLeft - row.offsetLeft + c.offsetWidth / 2 - mid) < Math.abs(cards[b].offsetLeft - row.offsetLeft + cards[b].offsetWidth / 2 - mid) ? i : b, 0);
+  const c = cards[Math.max(0, Math.min(cards.length - 1, at + d))];
+  row.scrollTo({ left: c.offsetLeft - row.offsetLeft - (row.clientWidth - c.offsetWidth) / 2, behavior: calm ? 'auto' : 'smooth' }); };
+$('prev').onclick = () => go(-1); $('next').onclick = () => go(1);
+row.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); go(e.key === 'ArrowRight' ? 1 : -1); } });
+
+// reel
+const v = $('vid'); let was = false;
+$('play').onclick = () => { was = on; setOn(false); v.play(); };
+v.onclick = () => v.pause();
+v.onplay = () => $('play').hidden = true, v.onpause = () => { $('play').hidden = false; if (was) { setOn(true); was = false; } };
+
+// flowers
+let taps = 0; const says = ['Yesss, mission done 🌸', 'One more? Okay 🌸', 'Now you are just spamming 😂', 'Garden complete 🌸'];
+$('smile').onclick = () => {
+  $('smile').textContent = says[Math.min(taps++, says.length - 1)];
+  if (calm) return;
+  const r = $('smile').getBoundingClientRect();
+  for (let i = 0; i < 26; i++) { const f = document.createElement('div'); f.className = 'fl'; f.textContent = i % 5 ? '🌸' : '😂'; document.body.append(f);
+    const x = r.left + r.width / 2, y = r.top, dx = (Math.random() - .5) * innerWidth * .9, up = 200 + Math.random() * innerHeight * .55;
+    animate(f, { x: [x, x + dx * .7, x + dx], y: [y, y - up, innerHeight + 60], rotate: [0, (Math.random() - .5) * 700], scale: [.3, .7 + Math.random(), .8] }, { duration: 2 + Math.random() * 1.4, ease: ['easeOut', 'easeIn'] }).then(() => f.remove()); }
+};
+}
+</script>
+</body>
+</html>
